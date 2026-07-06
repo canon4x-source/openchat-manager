@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오픈방 운영 매니저</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <h1>OpenManager</h1>
+      <p>오픈채팅 운영관리 로그인</p>
+      <label>아이디 <input id="loginId" autocomplete="username" required /></label>
+      <label>비밀번호 <input id="loginPw" type="password" autocomplete="current-password" required /></label>
+      <button type="submit">로그인</button>
+      <div id="loginError" class="login-error"></div>
+    </form>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <h1>OpenManager</h1>
+      <p>오픈채팅 운영관리</p>
+      <button class="nav active" data-page="dashboard">대시보드</button>
+      <button class="nav" data-page="members">회원관리</button>
+      <button class="nav" data-page="penalty">벌점부여</button>
+      <button class="nav" data-page="kick">강퇴관리</button>
+      <button class="nav" data-page="case">사건기록</button>
+      <button class="nav" data-page="settings">설정</button>
+    </aside>
+
+    <main>
+      <header>
+        <div>
+          <h2 id="pageTitle">대시보드</h2>
+          <p>벌점, 강퇴, 운영 기록을 한 곳에서 관리합니다.</p>
+        </div>
+        <div class="header-actions">
+          <button id="exportBtn">CSV 내보내기</button>
+          <button id="logoutBtn" class="secondary">로그아웃</button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="page active">
+        <div class="cards">
+          <div class="card"><span>전체 회원</span><strong id="totalMembers">0</strong></div>
+          <div class="card"><span>주의</span><strong id="warnCount">0</strong></div>
+          <div class="card"><span>경고</span><strong id="alertCount">0</strong></div>
+          <div class="card danger"><span>강퇴대상</span><strong id="kickTargetCount">0</strong></div>
+        </div>
+        <div class="panel">
+          <h3>최근 운영 기록</h3>
+          <div id="recentLogs" class="log-list"></div>
+        </div>
+      </section>
+
+      <section id="members" class="page">
+        <div class="grid two">
+          <form id="memberForm" class="panel">
+            <h3>신규 회원 추가</h3>
+            <label>닉네임 <input required id="nickname" /></label>
+            <label>회원 등급
+              <select id="memberRole" required>
+                <option value="일반인원">일반인원</option>
+                <option value="부방장">부방장</option>
+                <option value="방장">방장</option>
+              </select>
+            </label>
+            <label>입장일 <input type="date" id="joinDate" /></label>
+            <label>메모 <textarea id="memberMemo"></textarea></label>
+            <button type="submit">회원 추가</button>
+          </form>
+          <div class="panel">
+            <h3>회원 목록</h3>
+            <input id="memberSearch" placeholder="닉네임 검색" />
+            <div id="memberList" class="member-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="penalty" class="page">
+        <form id="penaltyForm" class="panel wide">
+          <h3>벌점 부여 / 감면</h3>
+          <label>회원 <select id="penaltyMember" required></select></label>
+          <label>분류 <select id="category" required></select></label>
+          <label>세부 항목 <select id="reason" required></select></label>
+          <label>점수 <input type="number" id="points" required /></label>
+          <label>메모 <textarea id="penaltyMemo"></textarea></label>
+          <button type="submit">저장</button>
+        </form>
+      </section>
+
+      <section id="kick" class="page">
+        <div class="panel wide">
+          <h3>강퇴 대상자</h3>
+          <div id="kickList" class="member-list"></div>
+        </div>
+      </section>
+
+      <section id="case" class="page">
+        <form id="caseForm" class="panel wide">
+          <h3>사건 기록</h3>
+          <label>회원 <select id="caseMember" required></select></label>
+          <label>사건명 <input id="caseTitle" required /></label>
+          <label>관련 규정/내용 <textarea id="caseDesc" required></textarea></label>
+          <label>운영진 투표 결과 <input id="voteResult" placeholder="예: 찬성 4 / 반대 1" /></label>
+          <button type="submit">사건 저장</button>
+        </form>
+      </section>
+
+      <section id="settings" class="page">
+        <div class="panel wide">
+          <h3>벌점 기준</h3>
+          <p>누적 3점: 주의 / 5~7점: 경고 / 10점 이상: 강퇴대상 / 정산벌점 10점: 즉시 강퇴대상</p>
+          <button id="resetDemo">샘플 데이터 초기화</button>
+          <button id="clearAll" class="danger-btn">전체 데이터 삭제</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
